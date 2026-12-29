@@ -16,6 +16,7 @@ export type IconName =
   | "game"
   | "build"
   | "cup"
+  | "truck"
   | "hand"
   | "award"
   | "bolt"
@@ -91,7 +92,7 @@ export const seo = {
   /** Judul untuk hasil pencarian Google — menyertakan lokasi (SEO lokal). */
   titleTemplate: "PT Artha Land Group — Pengadaan, Konstruksi & Percetakan di Serang, Banten",
   description:
-    "PT Artha Land Group menyediakan pengadaan barang & jasa, percetakan, alat kesehatan, alat berat, rental PlayStation, konstruksi, hingga kuliner & café di Kota Serang, Banten.",
+    "PT Artha Land Group menyediakan pengadaan barang & jasa, percetakan, alat kesehatan, alat berat, rental PlayStation, konstruksi, truck tanki air, hingga kuliner & café di Kota Serang, Banten.",
   keywords: [
     "Artha Land Group",
     "PT Artha Land Group",
@@ -101,6 +102,8 @@ export const seo = {
     "sewa alat berat Banten",
     "rental PlayStation Serang",
     "kontraktor konstruksi Serang",
+    "truck tanki air Serang",
+    "truck tanki air Banten",
     "kuliner dan cafe Serang",
     "perusahaan Serang Banten",
   ],
@@ -139,7 +142,14 @@ export type PhotoKey =
   | "alatberat"
   | "playstation"
   | "konstruksi"
-  | "kuliner";
+  | "kuliner"
+  | "tanki";
+
+/** Seluruh foto armada truck tanki air (public/images/tanki/tanki-01.jpeg … tanki-11.jpeg). */
+export const tankiPhotos: { src: string; alt: string }[] = Array.from({ length: 11 }, (_, i) => ({
+  src: `/images/tanki/tanki-${String(i + 1).padStart(2, "0")}.jpeg`,
+  alt: `Armada truck tanki air PT Artha Land Group (${i + 1})`,
+}));
 
 export const photos: Record<PhotoKey, { src: string; alt: string }> = {
   hero: { src: "/images/hero.jpg", alt: "Gedung kantor modern PT Artha Land Group" },
@@ -150,6 +160,7 @@ export const photos: Record<PhotoKey, { src: string; alt: string }> = {
   playstation: { src: "/images/playstation.jpg", alt: "Konsol PlayStation 5" },
   konstruksi: { src: "/images/konstruksi.jpg", alt: "Proyek konstruksi bangunan" },
   kuliner: { src: "/images/kuliner.jpg", alt: "Burger dan minuman café" },
+  tanki: { src: "/images/tanki/tanki-03.jpeg", alt: "Armada truck tanki air PT Artha Land Group" },
 };
 
 /* ------------------------------------------------------------------ */
@@ -173,7 +184,7 @@ export const hero = {
   eyebrow: "PT ARTHA LAND GROUP",
   title: "Solusi Terintegrasi untuk Kebutuhan Bisnis Anda",
   paragraph:
-    "Menyediakan berbagai layanan dan produk unggulan di bidang pengadaan, percetakan, alat kesehatan, alat berat, hiburan, konstruksi, hingga kuliner.",
+    "Menyediakan berbagai layanan dan produk unggulan di bidang pengadaan, percetakan, alat kesehatan, alat berat, hiburan, konstruksi, truck tanki air, hingga kuliner.",
   primaryCta: { label: "Lihat Produk", href: "#produk" },
   secondaryCta: { label: "Tentang Kami", href: "#tentang" },
 } as const;
@@ -206,6 +217,7 @@ export const units: Unit[] = [
   { icon: "game", label: "Hiburan\n& Rental PlayStation", photo: "playstation" },
   { icon: "build", label: "Konstruksi\n& Kontraktor", photo: "konstruksi" },
   { icon: "cup", label: "Kuliner\n& Café", photo: "kuliner" },
+  { icon: "truck", label: "Truck Tanki\nAir", photo: "tanki" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -264,7 +276,7 @@ export const stats = {
   items: [
     { icon: "users", value: "100+", label: "Klien & Mitra" },
     { icon: "bag", value: "500+", label: "Proyek & Pengadaan" },
-    { icon: "award", value: "7+", label: "Lini Usaha Aktif" },
+    { icon: "award", value: "8+", label: "Lini Usaha Aktif" },
     {
       icon: "shield",
       value: "Bersertifikat",
@@ -309,6 +321,7 @@ export const footer = {
       { label: "Alat Kesehatan", href: "#unit" },
       { label: "Kuliner & Café", href: "#unit" },
       { label: "Alat Berat", href: "#unit" },
+      { label: "Truck Tanki Air", href: "#unit" },
     ],
   },
   contact: {

@@ -18,20 +18,30 @@ const QUALITY = 78;
 /** Batas ukuran yang dianggap wajar untuk gambar web. */
 const TARGET_KB = 250;
 
-const files = (await readdir(DIR)).filter((f) => /\.(jpe?g|png)$/i.test(f));
+/** Kumpulkan JPEG di root dan subfolder (mis. tanki/), urut agar stabil. */
+async function collectJpegs(dir, prefix = "") {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const found = [];
+  for (const entry of entries) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      found.push(...(await collectJpegs(path.join(dir, entry.name), rel)));
+    } else if (/\.jpe?g$/i.test(entry.name)) {
+      found.push(rel);
+    }
+  }
+  return found.sort();
+}
+
+const files = await collectJpegs(DIR);
 
 for (const file of files) {
   const full = path.join(DIR, file);
   const before = (await stat(full)).size;
   const meta = await sharp(full).metadata();
+  const base = path.basename(file);
 
-  // Logo dibiarkan: PNG kecil, transparansi penting.
-  if (file === "logo.png") {
-    console.log(`${file.padEnd(18)} dilewati (logo, ${Math.round(before / 1024)}KB)`);
-    continue;
-  }
-
-  const isOg = file.startsWith("og.");
+  const isOg = base.startsWith("og.");
 
   let pipeline = sharp(full).rotate();
   if (meta.width && meta.width > MAX_WIDTH) {
@@ -55,7 +65,7 @@ for (const file of files) {
   const pct = Math.round((1 - after / before) * 100);
   const flag = after > TARGET_KB * 1024 ? "  <-- masih besar" : "";
   console.log(
-    `${file.padEnd(18)} ${Math.round(before / 1024)}KB -> ${Math.round(after / 1024)}KB` +
+    `${file.padEnd(26)} ${Math.round(before / 1024)}KB -> ${Math.round(after / 1024)}KB` +
       ` (${improved ? `-${pct}%` : "tidak diubah"})${flag}`,
   );
 }

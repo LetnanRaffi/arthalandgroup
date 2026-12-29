@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Icon } from "@/components/icons/Icon";
 import { Reveal } from "@/components/Reveal";
+import { TankiGallery } from "@/components/TankiGallery";
 import { photos, units, waLink } from "@/data/site";
 
 export function Units() {
@@ -51,6 +52,10 @@ export function Units() {
             );
           })}
         </div>
+
+        <Reveal>
+          <TankiGallery />
+        </Reveal>
       </div>
     </section>
   );

@@ -52,6 +52,13 @@ const shapes: Record<IconName, ReactNode> = {
       strokeLinecap="round"
     />
   ),
+  truck: (
+    <path
+      d="M2 6h11v10H2zM13 9h4l3 3.500V16h-7zM5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 9v4M9 9v4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  ),
   hand: <path d="M3 11l5-4 4 2 4-2 5 4-8 8zM8 7l-3 5M16 7l3 5" strokeLinejoin="round" />,
   award: (
     <>
